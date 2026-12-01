@@ -6,7 +6,7 @@ Marketing website for Azur Dolphin Lodge with a prepared **NightsBridge** bookin
 
 - Vite + React + TypeScript
 - React Router
-- Static build for **GoDaddy** (Apache) hosting — not Netlify
+- Static build deployed on **Netlify** (the domain stays registered at GoDaddy)
 
 ## Scripts
 
@@ -17,7 +17,7 @@ npm run build
 npm run preview
 ```
 
-Upload the contents of `dist/` to your GoDaddy hosting root after `npm run build`. The included `public/.htaccess` enables SPA routing.
+Netlify serves the site. A hard reload of `/lodge` or `/contact` is rewritten to `index.html` with status 200 by [`public/_redirects`](public/_redirects) and [`netlify.toml`](netlify.toml), so React Router can open that page. `public/.htaccess` is not used on Netlify.
 
 ## Booking integration
 
