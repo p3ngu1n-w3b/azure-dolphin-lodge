@@ -29,17 +29,17 @@ export function Footer() {
             <br />
             Garden Route, Western Cape, South Africa
             <br />
-            <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
-            {" · "}
-            <a
-              href={SITE_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp {SITE_PHONE_DISPLAY}
-            </a>
-            {" · "}
-            <a href={`tel:${SITE_PHONE}`}>{SITE_PHONE_DISPLAY}</a>
+            <span className="site-footer__contacts">
+              <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
+              <a
+                href={SITE_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp {SITE_PHONE_DISPLAY}
+              </a>
+              <a href={`tel:${SITE_PHONE}`}>{SITE_PHONE_DISPLAY}</a>
+            </span>
           </address>
         </div>
         <div className="site-footer__actions">

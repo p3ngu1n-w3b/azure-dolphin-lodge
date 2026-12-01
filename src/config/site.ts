@@ -108,6 +108,7 @@ export function getLodgingBusinessJsonLd() {
       { "@type": "LocationFeatureSpecification", name: "Private entrance", value: true },
       { "@type": "LocationFeatureSpecification", name: "Self catering kitchen", value: true },
       { "@type": "LocationFeatureSpecification", name: "Free parking", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Digital safe", value: true },
       { "@type": "LocationFeatureSpecification", name: "WiFi", value: true },
     ],
     areaServed: [

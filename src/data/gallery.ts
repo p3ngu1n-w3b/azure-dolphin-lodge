@@ -58,9 +58,15 @@ export const lodgeGallery: GalleryImage[] = [
   },
   {
     src: "/images/bedroom-light.jpg",
-    alt: "Bedroom corner with wardrobe and soft daylight",
-    caption: "Soft morning light in the bedroom",
+    alt: "Built-in wardrobe with a full-length mirror door",
+    caption: "Wardrobe with a full-length mirror",
     filter: "bright",
+  },
+  {
+    src: "/images/bedroom-headboard.jpg",
+    alt: "Carved floral motif on the bedroom headboard",
+    caption: "Detail on the bedroom headboard",
+    filter: "warm",
   },
   {
     src: "/images/kitchen-counter.jpg",
@@ -79,5 +85,17 @@ export const lodgeGallery: GalleryImage[] = [
     alt: "Bedroom with wall-mounted television and soft curtains",
     caption: "In-room television",
     filter: "bright",
+  },
+  {
+    src: "/images/hair-dryer.jpg",
+    alt: "Hair dryer beside a wooden oval mirror",
+    caption: "Hair dryer and mirror",
+    filter: "warm",
+  },
+  {
+    src: "/images/dedicated-parking.jpg",
+    alt: "Lodge front with garage doors and dedicated off-road parking",
+    caption: "Dedicated off-road parking",
+    filter: "exterior",
   },
 ];

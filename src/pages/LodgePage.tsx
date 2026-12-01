@@ -31,7 +31,8 @@ export function LodgePage() {
           <p className="section__lead section__lead--wide">
             Azur Dolphin Lodge features its own private entrance and includes
             everything you need for a relaxing self-catering stay along the
-            Garden Route.
+            Garden Route. A digital safe is available for safekeeping while you
+            are out.
           </p>
         </div>
       </section>
@@ -95,9 +96,9 @@ export function LodgePage() {
             </article>
             <article className="moment">
               <img
-                className="moment__image photo-filter--warm"
-                src="/images/kitchen-pantry.jpg"
-                alt="Stocked kitchen cupboard ready for a self-catering stay"
+                className="moment__image photo-filter--exterior"
+                src="/images/dedicated-parking.jpg"
+                alt="Dedicated parking in front of the lodge garages"
                 loading="lazy"
               />
               <h3>Parking &amp; storage</h3>
