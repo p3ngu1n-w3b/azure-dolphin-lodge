@@ -479,7 +479,7 @@ figure {
 }
 
 .hero:has(.photo-filter--exterior) .hero__headline {
-  max-width: 22ch;
+  max-width: 36ch;
   font-size: clamp(1.1rem, 3.8vw, 1.45rem);
   margin-bottom: 0.65rem;
 }
@@ -1524,4 +1524,30 @@ figure {
 .site-footer__credit a:hover {
   color: rgba(244, 249, 250, 0.92);
   text-decoration: underline;
+}
+
+.faq__list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.faq__item {
+  border: 1px solid rgba(11, 58, 74, 0.12);
+  border-radius: var(--radius);
+  background: var(--color-white);
+  padding: 0.95rem 1.1rem;
+}
+
+.faq__item summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-sea);
+}
+
+.faq__item p {
+  max-width: 65ch;
+  margin-top: 0.7rem;
+  color: var(--color-ink-soft);
+  line-height: 1.65;
 }

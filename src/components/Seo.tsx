@@ -3,36 +3,13 @@ import { useLocation } from "react-router-dom";
 import {
   SITE_NAME,
   absoluteUrl,
+  getBreadcrumbJsonLd,
+  getFaqJsonLd,
   getLodgingBusinessJsonLd,
+  getOgImage,
   getPageSeo,
   getWebsiteJsonLd,
 } from "../config/site";
-
-function getBreadcrumbJsonLd(pathname: string, title: string) {
-  const items = [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: absoluteUrl("/"),
-    },
-  ];
-
-  if (pathname !== "/") {
-    items.push({
-      "@type": "ListItem",
-      position: 2,
-      name: title.replace(/\s*\|\s*Azur Dolphin Lodge.*$/, "").trim() || title,
-      item: absoluteUrl(pathname),
-    });
-  }
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items,
-  };
-}
 
 function upsertMeta(
   attribute: "name" | "property",
@@ -49,14 +26,22 @@ function upsertMeta(
   el.setAttribute("content", content);
 }
 
-function upsertLink(rel: string, href: string) {
-  let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+function upsertLink(rel: string, href: string, extra?: Record<string, string>) {
+  const selector = extra?.hreflang
+    ? `link[rel="${rel}"][hreflang="${extra.hreflang}"]`
+    : `link[rel="${rel}"]:not([hreflang])`;
+  let el = document.head.querySelector<HTMLLinkElement>(selector);
   if (!el) {
     el = document.createElement("link");
     el.setAttribute("rel", rel);
     document.head.appendChild(el);
   }
   el.setAttribute("href", href);
+  if (extra) {
+    for (const [key, value] of Object.entries(extra)) {
+      el.setAttribute(key, value);
+    }
+  }
 }
 
 function upsertJsonLd(id: string, data: Record<string, unknown>) {
@@ -70,9 +55,13 @@ function upsertJsonLd(id: string, data: Record<string, unknown>) {
   el.textContent = JSON.stringify(data);
 }
 
+function removeJsonLd(id: string) {
+  document.getElementById(id)?.remove();
+}
+
 /**
  * Keeps document title, description, canonical, and social meta in sync
- * with the active route for SPA SEO.
+ * with the active route after a client-side navigation.
  */
 export function Seo() {
   const { pathname } = useLocation();
@@ -80,10 +69,10 @@ export function Seo() {
   useEffect(() => {
     const page = getPageSeo(pathname);
     const url = absoluteUrl(page.path);
-    const image = page.image ?? absoluteUrl("/images/lodge-exterior.jpg");
+    const image = getOgImage(page.image);
     const robots = page.noindex
       ? "noindex, nofollow"
-      : "index, follow, max-image-preview:large";
+      : "index, follow, max-image-preview:large, max-snippet:-1";
 
     document.title = page.title;
 
@@ -91,32 +80,45 @@ export function Seo() {
     upsertMeta("name", "robots", robots);
     upsertMeta("name", "googlebot", robots);
     upsertMeta("name", "author", SITE_NAME);
-    upsertMeta(
-      "name",
-      "geo.region",
-      "ZA-WC",
-    );
+    upsertMeta("name", "geo.region", "ZA-WC");
     upsertMeta("name", "geo.placename", "Klein Brak River");
+    upsertMeta("name", "geo.position", "-34.076145;22.16149");
+    upsertMeta("name", "ICBM", "-34.076145, 22.16149");
 
-    upsertMeta("property", "og:type", page.path === "/" ? "website" : "article");
+    upsertMeta("property", "og:type", "website");
     upsertMeta("property", "og:site_name", SITE_NAME);
     upsertMeta("property", "og:locale", "en_ZA");
     upsertMeta("property", "og:title", page.title);
     upsertMeta("property", "og:description", page.description);
     upsertMeta("property", "og:url", url);
-    upsertMeta("property", "og:image", image);
-    upsertMeta("property", "og:image:alt", `${SITE_NAME} — Garden Route lodge`);
+    upsertMeta("property", "og:image", image.url);
+    upsertMeta("property", "og:image:alt", page.imageAlt);
+    upsertMeta("property", "og:image:type", "image/jpeg");
+    if (image.width && image.height) {
+      upsertMeta("property", "og:image:width", String(image.width));
+      upsertMeta("property", "og:image:height", String(image.height));
+    }
 
     upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", page.title);
     upsertMeta("name", "twitter:description", page.description);
-    upsertMeta("name", "twitter:image", image);
+    upsertMeta("name", "twitter:image", image.url);
+    upsertMeta("name", "twitter:image:alt", page.imageAlt);
 
     upsertLink("canonical", url);
+    upsertLink("alternate", url, { hreflang: "en-za" });
+    upsertLink("alternate", url, { hreflang: "x-default" });
 
     upsertJsonLd("ld-website", getWebsiteJsonLd());
     upsertJsonLd("ld-lodging", getLodgingBusinessJsonLd());
-    upsertJsonLd("ld-breadcrumb", getBreadcrumbJsonLd(page.path, page.title));
+
+    if (page.path === "/") {
+      removeJsonLd("ld-breadcrumb");
+      upsertJsonLd("ld-faq", getFaqJsonLd());
+    } else {
+      upsertJsonLd("ld-breadcrumb", getBreadcrumbJsonLd(page));
+      removeJsonLd("ld-faq");
+    }
   }, [pathname]);
 
   return null;

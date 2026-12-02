@@ -1,6 +1,7 @@
 import { BookNowButton } from "../components/booking/BookNowButton";
 import { LocationDistances } from "../components/LocationDistances";
 import { lodgeGallery } from "../data/gallery";
+import { lodgeImageProps } from "../lib/images";
 
 export function LodgePage() {
   return (
@@ -8,7 +9,7 @@ export function LodgePage() {
       <header className="page-hero">
         <img
           className="page-hero__image photo-filter--warm"
-          src="/images/bedroom-queen.jpg"
+          {...lodgeImageProps("/images/bedroom-queen.jpg")}
           alt="Bedroom with a double bed at Azur Dolphin Lodge in Klein Brak River"
           fetchPriority="high"
         />
@@ -16,11 +17,11 @@ export function LodgePage() {
         <div className="page-hero__content">
           <p className="page-header__eyebrow">The lodge</p>
           <h1 className="page-header__title page-header__title--on-dark">
-            Azur Dolphin Lodge
+            The Klein Brak River lodge
           </h1>
           <p className="page-header__lead page-header__lead--on-dark">
-            Tranquil valley living just minutes from the beach — a private
-            Garden Route base for quiet comfort and privacy.
+            Private self-catering with a double bed, a full kitchen, and valley
+            quiet — minutes from the beach on the Garden Route.
           </p>
         </div>
       </header>
@@ -29,10 +30,10 @@ export function LodgePage() {
         <div className="section__inner lodge-overview__inner">
           <h2 className="section__title">The space</h2>
           <p className="section__lead section__lead--wide">
-            Azur Dolphin Lodge features its own private entrance and includes
-            everything you need for a relaxing self-catering stay along the
-            Garden Route. A digital safe is available for safekeeping while you
-            are out.
+            Azur Dolphin Lodge in Klein Brak River has its own private entrance
+            and includes everything you need for a relaxing self-catering stay
+            on the Garden Route. A digital safe is available for safekeeping
+            while you are out.
           </p>
         </div>
       </section>
@@ -45,9 +46,10 @@ export function LodgePage() {
             <article className="moment">
               <img
                 className="moment__image photo-filter--warm"
-                src="/images/bedroom-queen.jpg"
+                {...lodgeImageProps("/images/bedroom-queen.jpg")}
                 alt="Double bed with dolphin bedding"
                 loading="lazy"
+                decoding="async"
               />
               <h3>Bedroom</h3>
               <p>
@@ -57,9 +59,10 @@ export function LodgePage() {
             <article className="moment">
               <img
                 className="moment__image photo-filter--warm"
-                src="/images/bathroom-vanity.jpg"
+                {...lodgeImageProps("/images/bathroom-vanity.jpg")}
                 alt="Bathroom vanity and vessel basin"
                 loading="lazy"
+                decoding="async"
               />
               <h3>Bathroom</h3>
               <p>
@@ -70,9 +73,10 @@ export function LodgePage() {
             <article className="moment">
               <img
                 className="moment__image photo-filter--bright"
-                src="/images/kitchen-dining.jpg"
+                {...lodgeImageProps("/images/kitchen-dining.jpg")}
                 alt="Kitchen dining area with appliances"
                 loading="lazy"
+                decoding="async"
               />
               <h3>Kitchen &amp; living</h3>
               <p>
@@ -84,9 +88,10 @@ export function LodgePage() {
             <article className="moment">
               <img
                 className="moment__image photo-filter--valley"
-                src="/images/valley-view.jpg"
+                {...lodgeImageProps("/images/valley-view.jpg")}
                 alt="Garden Route valley and hills"
                 loading="lazy"
+                decoding="async"
               />
               <h3>Outdoor area</h3>
               <p>
@@ -97,9 +102,10 @@ export function LodgePage() {
             <article className="moment">
               <img
                 className="moment__image photo-filter--exterior"
-                src="/images/dedicated-parking.jpg"
+                {...lodgeImageProps("/images/dedicated-parking.jpg")}
                 alt="Dedicated parking in front of the lodge garages"
                 loading="lazy"
+                decoding="async"
               />
               <h3>Parking &amp; storage</h3>
               <p>
@@ -111,9 +117,10 @@ export function LodgePage() {
             <article className="moment">
               <img
                 className="moment__image photo-filter--aqua"
-                src="/images/dolphin-art.jpg"
+                {...lodgeImageProps("/images/dolphin-art.jpg")}
                 alt="Dolphin triptych artwork in the lodge"
                 loading="lazy"
+                decoding="async"
               />
               <h3>Stay times</h3>
               <p>Check-in from 2:00 pm. Check-out by 10:00 am.</p>
@@ -136,9 +143,10 @@ export function LodgePage() {
                   className={
                     image.filter ? `photo-filter--${image.filter}` : undefined
                   }
-                  src={image.src}
+                  {...lodgeImageProps(image.src)}
                   alt={image.alt}
                   loading="lazy"
+                  decoding="async"
                 />
                 <figcaption>{image.caption}</figcaption>
               </figure>

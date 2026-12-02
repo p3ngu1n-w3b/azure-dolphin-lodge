@@ -32,8 +32,9 @@ export function ContactPage() {
           <p className="page-header__eyebrow">Contact &amp; Bookings</p>
           <h1 className="page-header__title">Azur Dolphin Lodge</h1>
           <p className="page-header__lead">
-            Book online through NightsBridge, or reach out by WhatsApp or email
-            if you would like help planning dates for your Garden Route stay.
+            Book this Klein Brak River self-catering lodge online through
+            NightsBridge, or reach out by WhatsApp or email if you would like
+            help planning dates.
           </p>
           <div className="page-intro__actions">
             <a

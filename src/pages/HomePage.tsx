@@ -3,7 +3,9 @@ import { BookNowButton } from "../components/booking/BookNowButton";
 import { LocationDistances } from "../components/LocationDistances";
 import { LodgeMap } from "../components/LodgeMap";
 import { StarRating } from "../components/StarRating";
+import { faqs } from "../data/faq";
 import { reviews } from "../data/reviews";
+import { lodgeImageProps } from "../lib/images";
 
 export function HomePage() {
   return (
@@ -12,7 +14,7 @@ export function HomePage() {
         <div className="hero__media">
           <img
             className="hero__image photo-filter--exterior"
-            src="/images/lodge-exterior.jpg"
+            {...lodgeImageProps("/images/lodge-exterior.jpg")}
             alt="Azur Dolphin Lodge exterior in Klein Brak River on the Garden Route"
             fetchPriority="high"
           />
@@ -20,12 +22,11 @@ export function HomePage() {
         </div>
         <div className="hero__content">
           <p className="hero__brand">Azur Dolphin Lodge</p>
-          <h1 className="hero__headline">
-            Tranquil valley living, just minutes from the beach
-          </h1>
+          <h1 className="hero__headline">Self-catering in Klein Brak River</h1>
           <p className="hero__support">
-            A private Garden Route retreat with quiet comfort, privacy, and easy
-            access to the Klein Brak coast.
+            Tranquil valley living, just minutes from the beach. A private
+            Garden Route retreat with quiet comfort and easy access to the Klein
+            Brak coast.
           </p>
           <div className="hero__actions">
             <BookNowButton variant="primary" />
@@ -44,12 +45,13 @@ export function HomePage() {
               Unwind in the heart of Klein Brak
             </h2>
             <p className="section__lead">
-              Azur Dolphin Lodge is a private, non-smoking self-catering retreat
-              nestled in a peaceful pocket along the Garden Route. Offering
-              partial valley views, the lodge is thoughtfully designed for
-              guests seeking quiet comfort and privacy. Wake up to birdsong and
-              green hills rather than busy beachfront crowds, while still
-              enjoying effortless access to the coast.
+              Azur Dolphin Lodge is private self-catering accommodation in Klein
+              Brak River: a non-smoking retreat nestled in a peaceful pocket
+              along the Garden Route. Offering partial valley views, the lodge
+              is thoughtfully designed for guests seeking quiet comfort and
+              privacy. Wake up to birdsong and green hills rather than busy
+              beachfront crowds, while still enjoying effortless access to the
+              coast.
             </p>
             <Link to="/lodge" className="text-link atmosphere__link">
               Discover the space
@@ -58,9 +60,10 @@ export function HomePage() {
           <figure className="atmosphere__media">
             <img
               className="photo-filter--aqua"
-              src="/images/lounge-art.jpg"
+              {...lodgeImageProps("/images/lounge-art.jpg")}
               alt="Lounge with dolphin artwork above the sleeper couch"
               loading="lazy"
+              decoding="async"
             />
           </figure>
         </div>
@@ -105,7 +108,7 @@ export function HomePage() {
           <LocationDistances />
           <LodgeMap />
           <Link to="/lodge" className="text-link atmosphere__link">
-            See the full lodge details
+            See the Klein Brak lodge
           </Link>
         </div>
       </section>
@@ -115,9 +118,10 @@ export function HomePage() {
           <figure className="suite-feature__media">
             <img
               className="photo-filter--warm"
-              src="/images/bedroom-queen.jpg"
+              {...lodgeImageProps("/images/bedroom-queen.jpg")}
               alt="Cozy lodge bedroom with a double bed"
               loading="lazy"
+              decoding="async"
             />
           </figure>
           <div className="suite-feature__copy">
@@ -144,27 +148,30 @@ export function HomePage() {
             <figure className="glimpse__item">
               <img
                 className="photo-filter--bright"
-                src="/images/kitchen-dining.jpg"
+                {...lodgeImageProps("/images/kitchen-dining.jpg")}
                 alt="Dining table and fully equipped kitchenette"
                 loading="lazy"
+                decoding="async"
               />
               <figcaption>Self-catering kitchen &amp; dining</figcaption>
             </figure>
             <figure className="glimpse__item">
               <img
                 className="photo-filter--warm"
-                src="/images/bathroom-bath.jpg"
+                {...lodgeImageProps("/images/bathroom-bath.jpg")}
                 alt="Bathroom with bath, bidet and navy accents"
                 loading="lazy"
+                decoding="async"
               />
               <figcaption>Full bathroom with bath &amp; shower</figcaption>
             </figure>
             <figure className="glimpse__item">
               <img
                 className="photo-filter--valley"
-                src="/images/valley-view.jpg"
+                {...lodgeImageProps("/images/valley-view.jpg")}
                 alt="Green hills and valley view beyond the lodge"
                 loading="lazy"
+                decoding="async"
               />
               <figcaption>Quiet valley outlook</figcaption>
             </figure>
@@ -195,6 +202,23 @@ export function HomePage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="section faq" aria-labelledby="faq-heading">
+        <div className="section__inner">
+          <p className="section__eyebrow">Planning a stay</p>
+          <h2 id="faq-heading" className="section__title">
+            Klein Brak River stay questions
+          </h2>
+          <div className="faq__list">
+            {faqs.map((faq) => (
+              <details key={faq.question} className="faq__item">
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

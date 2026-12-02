@@ -1,4 +1,6 @@
+import { faqs } from "../data/faq";
 import { LODGE_ADDRESS } from "../data/locations";
+import { lodgeImageProps } from "../lib/images";
 
 /** Production origin used for canonical URLs, Open Graph, and sitemap. */
 export const SITE_URL = "https://azurdolphin.com";
@@ -9,43 +11,56 @@ export const SITE_TAGLINE =
   "Tranquil valley living, just minutes from the beach";
 
 export const DEFAULT_DESCRIPTION =
-  "Azur Dolphin Lodge is a private self-catering lodge in Klein Brak River on the Garden Route — quiet valley comfort minutes from the beach, near Mossel Bay, Hartenbos, and George Airport.";
-
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/lodge-exterior.jpg`;
+  "Private self-catering accommodation in Klein Brak River on the Garden Route. Valley quiet, 3.5 km from the beach, 18 km from Mossel Bay and 28 km from George Airport.";
 
 export const SITE_EMAIL = "azurdolphin@gmail.com";
 export const SITE_PHONE = "+27827802022";
 export const SITE_PHONE_DISPLAY = "+27 82 780 2022";
 export const SITE_WHATSAPP_URL = "https://wa.me/27827802022";
 
+const BOOKING_URL = "https://book.nightsbridge.com/40630";
+
 export type PageSeo = {
   path: string;
   title: string;
   description: string;
-  image?: string;
+  breadcrumb?: string;
+  /** Root-relative image path, versioned at render time. */
+  image: string;
+  imageAlt: string;
+  heroPreload?: boolean;
   noindex?: boolean;
 };
 
 export const pageSeo: Record<string, PageSeo> = {
   "/": {
     path: "/",
-    title: "Azur Dolphin Lodge | Self-Catering on the Garden Route",
+    title: "Self-Catering Klein Brak River | Azur Dolphin Lodge",
     description: DEFAULT_DESCRIPTION,
-    image: DEFAULT_OG_IMAGE,
+    image: "/images/lodge-exterior.jpg",
+    imageAlt:
+      "Azur Dolphin Lodge exterior in Klein Brak River on the Garden Route",
+    heroPreload: true,
   },
   "/lodge": {
     path: "/lodge",
-    title: "The Lodge | Azur Dolphin Lodge Klein Brak River",
+    title: "The Lodge | Self-Catering in Klein Brak River",
     description:
-      "Explore Azur Dolphin Lodge: private entrance, bedroom with a double bed, full bathroom, equipped kitchen, lounge with sleeper couch, and outdoor seating in Klein Brak River on the Garden Route.",
-    image: `${SITE_URL}/images/bedroom-queen.jpg`,
+      "Private Klein Brak River lodge with a double bedroom, full bathroom, equipped kitchen, sleeper couch, garden seating, and dedicated parking on the Garden Route.",
+    breadcrumb: "The lodge",
+    image: "/images/bedroom-queen.jpg",
+    imageAlt: "Double bedroom at Azur Dolphin Lodge in Klein Brak River",
+    heroPreload: true,
   },
   "/contact": {
     path: "/contact",
-    title: "Contact & Book | Azur Dolphin Lodge",
+    title: "Book a Klein Brak Stay | Azur Dolphin Lodge",
     description:
-      "Book Azur Dolphin Lodge online via NightsBridge, or enquire by WhatsApp and email. Find check-in times, distances, and the lodge map in Klein Brak River.",
-    image: DEFAULT_OG_IMAGE,
+      "Book Azur Dolphin Lodge on NightsBridge, or enquire by WhatsApp and email. Check-in from 2:00 pm at 25 Hildagard Ave, Klein Brak River.",
+    breadcrumb: "Contact",
+    image: "/images/lodge-exterior.jpg",
+    imageAlt: "Azur Dolphin Lodge in Klein Brak River",
+    heroPreload: false,
   },
 };
 
@@ -55,15 +70,40 @@ export function absoluteUrl(path = "/"): string {
   return normalized === "/" ? `${SITE_URL}/` : `${SITE_URL}${normalized}`;
 }
 
+export function getOgImage(src: string) {
+  const props = lodgeImageProps(src);
+  return {
+    url: `${SITE_URL}${props.src}`,
+    width: props.width,
+    height: props.height,
+  };
+}
+
 export function getPageSeo(pathname: string): PageSeo {
-  const key = pathname.endsWith("/") && pathname !== "/"
-    ? pathname.slice(0, -1)
-    : pathname;
-  return pageSeo[key] ?? {
-    path: key,
-    title: SITE_NAME,
-    description: DEFAULT_DESCRIPTION,
-    image: DEFAULT_OG_IMAGE,
+  const key =
+    pathname.endsWith("/") && pathname !== "/"
+      ? pathname.slice(0, -1)
+      : pathname;
+  return (
+    pageSeo[key] ?? {
+      path: key,
+      title: SITE_NAME,
+      description: DEFAULT_DESCRIPTION,
+      image: "/images/lodge-exterior.jpg",
+      imageAlt: `${SITE_NAME} in Klein Brak River`,
+    }
+  );
+}
+
+function imageObject(src: string, caption: string) {
+  const image = getOgImage(src);
+  return {
+    "@type": "ImageObject",
+    url: image.url,
+    ...(image.width && image.height
+      ? { width: image.width, height: image.height }
+      : {}),
+    caption,
   };
 }
 
@@ -75,13 +115,26 @@ export function getLodgingBusinessJsonLd() {
     "@id": `${SITE_URL}/#lodge`,
     name: SITE_NAME,
     alternateName: "AZUR Dolphin Lodge",
+    slogan: SITE_TAGLINE,
     description: DEFAULT_DESCRIPTION,
     url: `${SITE_URL}/`,
     image: [
-      DEFAULT_OG_IMAGE,
-      `${SITE_URL}/images/bedroom-queen.jpg`,
-      `${SITE_URL}/images/kitchen-dining.jpg`,
-      `${SITE_URL}/images/valley-view.jpg`,
+      imageObject(
+        "/images/lodge-exterior.jpg",
+        "Azur Dolphin Lodge exterior in Klein Brak River",
+      ),
+      imageObject(
+        "/images/bedroom-queen.jpg",
+        "Double bedroom at Azur Dolphin Lodge",
+      ),
+      imageObject(
+        "/images/kitchen-dining.jpg",
+        "Self-catering kitchen and dining area",
+      ),
+      imageObject(
+        "/images/valley-view.jpg",
+        "Valley view from Azur Dolphin Lodge",
+      ),
     ],
     telephone: SITE_PHONE,
     email: SITE_EMAIL,
@@ -101,16 +154,28 @@ export function getLodgingBusinessJsonLd() {
     },
     checkinTime: "14:00",
     checkoutTime: "10:00",
-    petsAllowed: false,
     smokingAllowed: false,
     numberOfRooms: 1,
+    currenciesAccepted: "ZAR",
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "Private entrance", value: true },
       { "@type": "LocationFeatureSpecification", name: "Self catering kitchen", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Free parking", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Dedicated off-road parking", value: true },
       { "@type": "LocationFeatureSpecification", name: "Digital safe", value: true },
-      { "@type": "LocationFeatureSpecification", name: "WiFi", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Garden seating", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Sleeper couch", value: true },
     ],
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: BOOKING_URL,
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+      },
+    },
     areaServed: [
       "Klein Brak River",
       "Garden Route",
@@ -118,7 +183,7 @@ export function getLodgingBusinessJsonLd() {
       "Hartenbos",
       "George",
     ],
-    sameAs: ["https://book.nightsbridge.com/40630"],
+    sameAs: [BOOKING_URL],
   };
 }
 
@@ -132,5 +197,46 @@ export function getWebsiteJsonLd() {
     description: DEFAULT_DESCRIPTION,
     publisher: { "@id": `${SITE_URL}/#lodge` },
     inLanguage: "en-ZA",
+  };
+}
+
+export function getFaqJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
+export function getBreadcrumbJsonLd(page: PageSeo) {
+  const items = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: absoluteUrl("/"),
+    },
+  ];
+
+  if (page.path !== "/") {
+    items.push({
+      "@type": "ListItem",
+      position: 2,
+      name: page.breadcrumb || page.title,
+      item: absoluteUrl(page.path),
+    });
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items,
   };
 }

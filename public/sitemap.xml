@@ -1,21 +1,137 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://azurdolphin.com/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/lodge-exterior.jpg?v=8f94662454</image:loc>
+      <image:title>Azur Dolphin Lodge exterior in Klein Brak River on the Garden Route</image:title>
+      <image:caption>Azur Dolphin Lodge exterior in Klein Brak River on the Garden Route</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/lounge-art.jpg?v=17f09191c5</image:loc>
+      <image:title>Lounge with dolphin artwork above the sleeper couch</image:title>
+      <image:caption>Lounge with dolphin artwork above the sleeper couch</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/bedroom-queen.jpg?v=1d452ab991</image:loc>
+      <image:title>Cozy lodge bedroom with a double bed</image:title>
+      <image:caption>Cozy lodge bedroom with a double bed</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/kitchen-dining.jpg?v=1b5c7fd68a</image:loc>
+      <image:title>Dining table and fully equipped kitchenette</image:title>
+      <image:caption>Dining table and fully equipped kitchenette</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/bathroom-bath.jpg?v=64e4900926</image:loc>
+      <image:title>Bathroom with bath, bidet and navy accents</image:title>
+      <image:caption>Bathroom with bath, bidet and navy accents</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/valley-view.jpg?v=2dbdd007ea</image:loc>
+      <image:title>Green hills and valley view beyond the lodge</image:title>
+      <image:caption>Green hills and valley view beyond the lodge</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/logo.jpg?v=5f08144044</image:loc>
+      <image:title>Azur Dolphin Lodge Self Catering</image:title>
+      <image:caption>Azur Dolphin Lodge Self Catering</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://azurdolphin.com/lodge</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/lodge-exterior.jpg?v=8f94662454</image:loc>
+      <image:title>Azur Dolphin Lodge exterior with mint green walls and balcony</image:title>
+      <image:caption>The lodge exterior</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/lodge-entrance.jpg?v=bb95ce27c3</image:loc>
+      <image:title>Private entrance door with security gate</image:title>
+      <image:caption>Private entrance</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/bedroom-queen.jpg?v=1d452ab991</image:loc>
+      <image:title>Bedroom with a double bed and dolphin-themed bedding</image:title>
+      <image:caption>Cozy bedroom with a double bed</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/kitchen-dining.jpg?v=1b5c7fd68a</image:loc>
+      <image:title>Self-catering kitchenette and dining table</image:title>
+      <image:caption>Kitchen &amp; dining for easy self-catering</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/bathroom-bath.jpg?v=64e4900926</image:loc>
+      <image:title>Full bathroom with bath, basin and bidet</image:title>
+      <image:caption>Expansive bathroom with bath and shower</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/lounge-art.jpg?v=17f09191c5</image:loc>
+      <image:title>Lounge area with dolphin canvas artwork</image:title>
+      <image:caption>Living space with sleeper couch</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/valley-view.jpg?v=2dbdd007ea</image:loc>
+      <image:title>Partial valley views over green Garden Route hills</image:title>
+      <image:caption>Partial valley views from the lodge</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/bathroom-vanity.jpg?v=9b31672fad</image:loc>
+      <image:title>Bathroom vanity with vessel basin and lace curtains</image:title>
+      <image:caption>Bright vanity space</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/bedroom-light.jpg?v=b77c2d9aa6</image:loc>
+      <image:title>Built-in wardrobe with a full-length mirror door</image:title>
+      <image:caption>Wardrobe with a full-length mirror</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/bedroom-headboard.jpg?v=22d48a0e6f</image:loc>
+      <image:title>Carved floral motif on the bedroom headboard</image:title>
+      <image:caption>Detail on the bedroom headboard</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/kitchen-counter.jpg?v=f3fe89e665</image:loc>
+      <image:title>Kitchen counter with toaster oven, microwave and kettle</image:title>
+      <image:caption>Well-equipped kitchen appliances</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/bathroom-shower.jpg?v=fa42c59718</image:loc>
+      <image:title>Glass shower stall in the tiled bathroom</image:title>
+      <image:caption>Separate shower</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/bedroom-tv.jpg?v=b9bd0667c9</image:loc>
+      <image:title>Bedroom with wall-mounted television and soft curtains</image:title>
+      <image:caption>In-room television</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/hair-dryer.jpg?v=5714113ef4</image:loc>
+      <image:title>Hair dryer beside a wooden oval mirror</image:title>
+      <image:caption>Hair dryer and mirror</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/dedicated-parking.jpg?v=fa6dd744c3</image:loc>
+      <image:title>Lodge front with garage doors and dedicated off-road parking</image:title>
+      <image:caption>Dedicated off-road parking</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azurdolphin.com/images/dolphin-art.jpg?v=050167e1a8</image:loc>
+      <image:title>Dolphin triptych artwork in the lodge</image:title>
+      <image:caption>Dolphin triptych artwork in the lodge</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://azurdolphin.com/contact</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+
   </url>
 </urlset>

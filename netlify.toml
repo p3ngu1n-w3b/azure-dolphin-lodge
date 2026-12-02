@@ -1,4 +1,137 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# One canonical path for each page. Prerendered HTML is what crawlers read.
+[[redirects]]
+  from = "/lodge/"
+  to = "/lodge"
+  status = 301
+
+[[redirects]]
+  from = "/contact/"
+  to = "/contact"
+  status = 301
+
+# Older photos that are not the current lodge. Send them to a real photo
+# so search stops showing the previous file.
+[[redirects]]
+  from = "/images/hero-coast.jpg"
+  to = "/images/lodge-exterior.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/images/deck-morning.jpg"
+  to = "/images/valley-view.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/images/entrance.jpg"
+  to = "/images/lodge-exterior.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/images/suite-light.jpg"
+  to = "/images/bedroom-queen.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/images/suite-bedroom.jpg"
+  to = "/images/bedroom-queen.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/images/suite-bathroom.jpg"
+  to = "/images/bathroom-bath.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/images/suite-lounge.jpg"
+  to = "/images/lounge-art.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/images/suite-pool.jpg"
+  to = "/images/valley-view.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/lodge"
+  to = "/lodge/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact/index.html"
+  status = 200
+
+# Missing photos and scripts should 404, not return the homepage.
+[[redirects]]
+  from = "/images/*"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/assets/*"
+  to = "/404.html"
+  status = 404
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Replaced JPEGs keep the same filename. Do not let the browser or CDN store them.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Netlify-CDN-Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/lodge"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/lodge/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/contact"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/contact/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
