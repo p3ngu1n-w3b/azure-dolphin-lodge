@@ -4,6 +4,8 @@ export type GalleryImage = {
   caption: string;
   filter?: "valley" | "bright" | "warm" | "aqua" | "exterior";
   wide?: boolean;
+  /** Keeps portrait shots framed when the gallery crops to 4:3. */
+  objectPosition?: string;
 };
 
 export const lodgeGallery: GalleryImage[] = [
@@ -25,6 +27,13 @@ export const lodgeGallery: GalleryImage[] = [
     alt: "Bedroom with a double bed and dolphin-themed bedding",
     caption: "Cozy bedroom with a double bed",
     filter: "warm",
+  },
+  {
+    src: "/images/bedroom-corner.jpg",
+    alt: "Bedroom corner with a wall-mounted television, curtains, and dolphin bedding",
+    caption: "Bedroom with television and curtains",
+    filter: "warm",
+    objectPosition: "center 22%",
   },
   {
     src: "/images/kitchen-dining.jpg",

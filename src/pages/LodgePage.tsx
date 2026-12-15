@@ -143,6 +143,11 @@ export function LodgePage() {
                   className={
                     image.filter ? `photo-filter--${image.filter}` : undefined
                   }
+                  style={
+                    image.objectPosition
+                      ? { objectPosition: image.objectPosition }
+                      : undefined
+                  }
                   {...lodgeImageProps(image.src)}
                   alt={image.alt}
                   loading="lazy"
